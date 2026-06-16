@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Biblioteca</h1>
+
+    <!-- cadastro --> 
+    <h2>novo Livro</h2>
+
+    <form action="/adicionar" method="post">
+        ISBN: <input type="text" name="isbn"><br><br>
+        Titulo: <input type="text" name="titulo"><br><br>
+        Autor: <input type="text" name="autor"><br><br>
+
+        <button type="submit">cadastrar</button>
+    </form>
+
+    <hr>
+
+    <!-- atualizacao -->
+    <h2>Atualizar Livro</h2>
+
+    <form action="/atualizar" method="post">
+        ISBN: <input type="text" name="isbn"><br><br>
+        novo titulo: <input type="text" name="titulo"><br><br>
+        novo autor: <input type="text" name="autor"><br><br>
+
+        <button type="submit">atualizar</button>
+    </form>
+
+    <hr>
+     <!-- cadastar livros -->       
+    <h2>livros cadastrados</h2>
+
+    {% for livro in biblioteca %}
+        <p>
+            {{ livro['titulo'] }} -
+            {{ livro['autor'] }} -
+            isbn: {{ livro['isbn'] }}
+
+            <form action="/deletar/{{ livro['isbn'] }}" method="post">
+                <button type="submit">excluir</button>
+            </form>
+        </p>
+</body>
+</html>
